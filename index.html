@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | FitPanel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+
+  <div class="login-container">
+
+    <!-- LADO ESQUERDO -->
+    <div class="login-left">
+      <h1>FitPanel</h1>
+      <p>Gerencie seus alunos, acompanhe evolução e aumente seus resultados.</p>
+      <ul>
+        <li>✔ Controle completo dos alunos</li>
+        <li>✔ Evolução com gráficos automáticos</li>
+        <li>✔ Análise de desempenho</li>
+        <li>✔ Sistema profissional</li>
+      </ul>
+    </div>
+
+    <!-- LADO DIREITO -->
+    <div class="login-right">
+
+      <div class="login-card">
+
+        <h2>Área do Personal</h2>
+        <p id="loginTexto">Acesse sua conta ou crie uma grátis</p>
+       
+        <input id="email" type="email" placeholder="Email">
+        <input id="senha" type="password" placeholder="Senha">
+
+        <button id="btnLogin" class="primary-btn">
+          Entrar
+        </button>
+
+        <a href="cadastro.html" class="secondary-btn">
+  Criar conta
+</a>
+
+        <p class="login-switch">
+          Não tem conta?
+          <span id="toggleModo">Criar conta</span>
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>

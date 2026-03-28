@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | FitPanel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h2>FitPanel</h2>
+        <p>Painel do Personal</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active">Dashboard</a>
+        <a class="nav-item">Alunos</a>
+        <a class="nav-item">Evolução</a>
+        <a class="nav-item">Relatórios</a>
+
+        <!-- 🔥 NOVO -->
+        <a href="admin.html" class="nav-item">Admin</a>
+      </nav>
+
+      <button id="btnLogout" class="secondary-btn full-width">Sair</button>
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <h1>Dashboard</h1>
+        <p>Controle completo dos seus alunos</p>
+      </header>
+
+
+      <!-- CARDS -->
+      <section class="stats-grid">
+
+        <div class="stat-card">
+          <span class="stat-label">Aluno</span>
+          <strong id="cardAlunoSelecionado">Nenhum</strong>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">IMC</span>
+          <strong id="cardIMC">--</strong>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Peso</span>
+          <strong id="cardPeso">--</strong>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">% Gordura</span>
+          <strong id="cardGordura">--</strong>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Massa magra</span>
+          <strong id="cardMassa">--</strong>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Tendência</span>
+          <strong id="cardTendencia">--</strong>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Objetivo</span>
+          <strong id="cardObjetivo">--</strong>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Nível</span>
+          <strong id="cardNivel">--</strong>
+        </div>
+
+      </section>
+
+
+      <!-- FORM -->
+      <section class="panel-card">
+
+        <div class="section-header">
+          <h3>Cadastrar / Atualizar aluno</h3>
+          <p>Insira os dados mais recentes do aluno</p>
+        </div>
+
+        <div class="grid form-grid">
+
+          <input id="nome" placeholder="Nome do aluno">
+
+          <select id="objetivo">
+            <option value="">Objetivo</option>
+            <option>Emagrecimento</option>
+            <option>Hipertrofia</option>
+            <option>Performance</option>
+            <option>Saúde</option>
+          </select>
+
+          <select id="nivel">
+            <option value="">Nível</option>
+            <option>Sedentário</option>
+            <option>Iniciante</option>
+            <option>Intermediário</option>
+            <option>Avançado</option>
+          </select>
+
+          <input id="altura" placeholder="Altura (cm)" type="number">
+
+          <input id="peso" placeholder="Peso (kg)" type="number">
+          <input id="gordura" placeholder="% Gordura" type="number">
+
+          <input id="massa" placeholder="Massa magra (kg)" type="number">
+          <input id="cintura" placeholder="Cintura (cm)" type="number">
+
+        </div>
+
+        <button id="btnSalvar" class="primary-btn full-width">
+          Salvar registro
+        </button>
+
+      </section>
+
+
+      <!-- LISTA + FILTRO -->
+      <section class="content-grid">
+
+        <div class="panel-card">
+
+          <div class="section-header">
+            <h3>Alunos cadastrados</h3>
+          </div>
+
+          <div id="listaAlunos" class="lista-alunos"></div>
+
+        </div>
+
+
+        <div class="panel-card">
+
+          <div class="section-header">
+            <h3>Filtro por período</h3>
+          </div>
+
+          <div class="filtro">
+            <input type="date" id="dataInicio">
+            <input type="date" id="dataFim">
+            <button id="btnFiltrar" class="primary-btn">Filtrar</button>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- GRÁFICO -->
+      <section class="panel-card">
+
+        <div class="section-header">
+          <h3>Evolução do aluno</h3>
+        </div>
+
+        <div class="grafico-container">
+          <canvas id="grafico"></canvas>
+        </div>
+
+        <button id="btnDownload" class="secondary-btn full-width">
+          Baixar gráfico
+        </button>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <!-- CHART -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- APP -->
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>

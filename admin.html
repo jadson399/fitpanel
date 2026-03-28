@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | FitPanel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h2>FitPanel</h2>
+        <p>Painel Admin</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active">Usuários</a>
+      </nav>
+
+      <button id="btnLogout" class="secondary-btn full-width">Sair</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <h1>Painel Admin</h1>
+        <p>Gerencie planos e acessos dos usuários</p>
+      </header>
+
+      <!-- LISTA DE USUÁRIOS -->
+      <section class="panel-card">
+        <div class="section-header">
+          <h3>Usuários cadastrados</h3>
+          <p>Ative, renove ou desative planos</p>
+        </div>
+
+        <div id="listaUsuarios" class="lista-alunos"></div>
+      </section>
+
+      <!-- 🔥 ATIVAÇÃO DE PLANO -->
+      <section class="panel-card">
+        <div class="section-header">
+          <h3>Ativar Plano</h3>
+          <p>Ative rapidamente um usuário pelo UID</p>
+        </div>
+
+        <div class="grid form-grid">
+          <input id="uidInput" placeholder="UID do usuário">
+
+          <select id="planoSelect">
+            <option value="1">1 mês</option>
+            <option value="3">3 meses</option>
+            <option value="6">6 meses</option>
+            <option value="12">12 meses</option>
+          </select>
+        </div>
+
+        <button id="btnAtivarPlano" class="primary-btn full-width">
+          Ativar plano
+        </button>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
